@@ -18,6 +18,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/) and this proj
 - Execution plan (`docs/plans/2026-09-02-preview-green-loop.md`) for the green loop, including the 2026-09-02 decisions (publish to npm, SARIF in Preview, contracts-first YAML/digest). Wave 3 is ready to publish; npm rejected the first PUT because the `humanmax` account needs 2FA or a granular publish token.
 - Generated projects copy `packs/base` into `.humanmax/packs/base` and lock a real `packDigest`. Core recomputes the digest; a mismatch stops evaluation and the CLI exits 3.
 - Repository CI job `generated-project` creates, installs, tests, and checks a project from this checkout.
+- CI job `publish` on `main` pushes unpublished Preview packages after `workspace` and `generated-project` pass (tests, typecheck, and `npm audit --audit-level=high`). Already-published versions are skipped. Requires repository secret `NPM_TOKEN` (`docs/agents/2026-09-02-npm-ci-publish.md`).
 
 ### Changed
 

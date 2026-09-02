@@ -44,3 +44,23 @@ jobs:
           npm run humanmax -- doctor --format json
           npm run humanmax -- check --format json
           npm run humanmax -- generate --check --format json
+
+  publish:
+    needs: [workspace, generated-project]
+    if: github.repository == 'HumanMaxAI/humanmax-harness' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          registry-url: https://registry.npmjs.org
+      - run: npm ci --ignore-scripts
+      - run: npm run build
+      - name: Publish unpublished packages
+        run: node scripts/publish-preview.mjs
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
